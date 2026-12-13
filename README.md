@@ -1,5 +1,7 @@
 # IBLP 良基性形式化
 
+[中文](README.md) | [English](README.en.md)
+
 [![Lean proof verification](https://github.com/EgoFakeFantasy/IBLP-Wellfoundedness/actions/workflows/lean.yml/badge.svg)](https://github.com/EgoFakeFantasy/IBLP-Wellfoundedness/actions/workflows/lean.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
