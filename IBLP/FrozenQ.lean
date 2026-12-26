@@ -9,7 +9,7 @@ theorem Row.properMark_le_q {row : Row} {owner mark q : Nat}
   obtain ⟨k, atMark, _, before⟩ := proper
   have atQ : row.columns[row.columns.length - 2]? = some q := by
     simpa only [Row.q, fromRight, show 0 < 2 ∧ 2 ≤ row.columns.length from ⟨by decide, valid.2.1⟩,
-      if_true] using hq
+      and_self, ↓reduceIte] using hq
   exact Row.column_index_le valid.1 atMark atQ (by omega)
 
 theorem FrozenReach.pending_mem {initial current : Pattern} {rec : Records} {owner mark : Nat}

@@ -57,7 +57,7 @@ theorem lower_strong_proper {row lower : FullMarkedBLP.Row} {owner : Nat} {mediu
     have stepRoom := FullMarkedBLP.Row.step_lt_length valid.2.2.2
     have sourceAt : row.core[row.core.length - row.step]? = some source := by
       simpa only [FullMarkedBLP.Row.e, FullMarkedBLP.fromRight,
-        show 0 < row.step ∧ row.step ≤ row.core.length by omega, if_true] using he
+        show 0 < row.step ∧ row.step ≤ row.core.length by omega, and_self, ↓reduceIte] using he
     obtain ⟨sourceBound, sourceValue⟩ := List.getElem?_eq_some_iff.mp sourceAt
     obtain ⟨markBound, markValue⟩ := List.getElem?_eq_some_iff.mp entry
     change row.core[k] = mark at markValue

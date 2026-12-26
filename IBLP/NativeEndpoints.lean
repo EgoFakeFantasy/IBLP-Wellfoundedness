@@ -71,7 +71,7 @@ theorem nativeBlock_top_e {a : Pattern} (valid : BasicValid a) (shapes : Ordinar
   have positive := Row.step_pos shape
   have room := Row.step_lt_length shape
   have endpointAt : row.columns[row.columns.length - row.step]? = some e := by
-    simpa only [Row.e, fromRight, show 0 < row.step ∧ row.step ≤ row.columns.length by omega, if_true] using he
+    simpa only [Row.e, fromRight, show 0 < row.step ∧ row.step ≤ row.columns.length by omega, and_self, ↓reduceIte] using he
   have high := FullMarkedBLP.nativeTop_high_entry encodedValid encodedRow hp he encodedSources endpointAt (Nat.le_refl _)
   have align : row.columns.length - (row.step + 1) + sources.length + 1 = row.columns.length - row.step + sources.length := by omega
   rw [NativeBridge.encode_columns, NativeBridge.encode_step, align, high] at index

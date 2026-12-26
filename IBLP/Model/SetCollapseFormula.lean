@@ -54,7 +54,9 @@ theorem universe_collapseGraph_exists (domain relation : universeClass.{u}.toTra
   intro x y hx edge z
   obtain ⟨hx', valueEq⟩ := (mem_zfFunctionGraph f x.val y.val).mp edge
   change c ⟨x.val, hx'⟩ = y.val at valueEq
-  rw [← valueEq, Extender.mem_collapse_iff]
+  rw [← valueEq]
+  unfold c
+  erw [Extender.mem_collapse_iff]
   constructor
   · rintro ⟨p, hp, hz⟩
     refine ⟨⟨p.val, Set.mem_univ _⟩, p.property, hp, ?_⟩

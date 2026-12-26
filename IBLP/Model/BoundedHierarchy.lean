@@ -43,7 +43,8 @@ theorem largestSetFormula_realize (stage : ModelStage.{u}) {alpha : Ordinal.{u}}
         ⟨z, hm, hr.trans (Order.lt_succ alpha)⟩
       have singletonMember : ({z} : ZFSet.{u}) ∈ stage.model.carrier := by
         have hp := (stage.unorderedPair ⟨z, hm⟩ ⟨z, hm⟩).property
-        simpa only [stage.unorderedPair_val, ZFSet.pair_eq_singleton] using hp
+        erw [stage.unorderedPair_val] at hp
+        simpa only [ZFSet.pair_eq_singleton] using hp
       let singleton : stage.model.RankElement (Order.succ alpha) := ⟨{z}, singletonMember, by
         rw [ZFSet.rank_singleton]
         exact Order.lt_succ_of_le (Order.succ_le_of_lt hr)⟩

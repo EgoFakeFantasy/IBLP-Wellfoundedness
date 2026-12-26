@@ -127,13 +127,13 @@ theorem satisfactionSectionFormula_realize (stage : ModelStage.{u}) {n : Nat}
       funext i
       exact stage.orderedPair_val _ _
     refine ⟨Fin.snoc xs graph, ⟨?_, ?_⟩, ?_, ?_⟩
-    · simpa only [Fin.snoc_castSucc] using fun i => (values i).property
+    · simpa only [Fin.snoc_castSucc] using! fun i => (values i).property
     · apply (M.restrictFormula_realize D phi _ _ values _ ?_ ?_).mpr ht
       · intro i
         simp only [Fin.snoc_castSucc]
         rfl
       · simp
-    · simpa only [Fin.snoc_last, Fin.snoc_castSucc] using hg
+    · simpa only [Fin.snoc_last, Fin.snoc_castSucc] using! hg
     · simpa only [Fin.snoc_last, hg] using hp
 
 noncomputable def satisfactionSectionSetFormula {n : Nat} (phi : RankPredicateFormula 0 n) :

@@ -19,7 +19,8 @@ theorem reflects_realizationBelow_of_definable
     refine ⟨(j.isOrdinal_iff _).mpr (ZFSet.isOrdinal_toZFSet bound), ?_⟩
     exact below
   have reflected := ((defined a).reflect_iff source target j ![source.ordinal bound]).mp actual
-  simpa only [realizationBelowPredicate, Matrix.cons_val_zero, ModelStage.ordinal, Ordinal.rank_toZFSet] using reflected.2
+  have witness : RealizationBelow source a bound.toZFSet.rank := reflected.2
+  simpa only [Ordinal.rank_toZFSet] using witness
 
 theorem i3_acc_of_definable_realizationBelow
     (defined : ∀ a, UniformDefinable (realizationBelowPredicate.{u} a)) (large : I3.{u}) : Acc Child root := by

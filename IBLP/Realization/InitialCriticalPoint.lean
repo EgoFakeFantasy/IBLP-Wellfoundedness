@@ -38,6 +38,6 @@ theorem initial_graphCriticalPoint_iff {lambda : Ordinal.{u}}
       obtain ⟨a, ha, same⟩ := Ordinal.mem_toZFSet_iff.mp hx
       have edge := (graphApplies_absolute _ _ _).mp (fixed ⟨a, ha.trans c.property⟩ ha)
       apply (initialStage.model.graphApplies_absolute _ _ _).mpr
-      simpa only [ordinalDomainElement, same] using edge
+      simpa only [ordinalDomainElement, same] using! edge
 
 end IBLP

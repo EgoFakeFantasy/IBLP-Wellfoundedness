@@ -115,7 +115,7 @@ theorem nativeBlock_shapes {a : Pattern} (valid : BasicValid a) (shapes : Ordina
           (by change _ = 2 * (row.step + (s :: ss).length); change _ = row.columns.length + 2 * (s :: ss).length at topLength; omega)
           (by change _ ≤ row.step + (s :: ss).length; simp; omega) targets
         simpa only [FullMarkedBLP.nativeBlock, List.isEmpty_cons, Bool.false_eq_true, if_false,
-          NativeBridge.encode_columns, NativeBridge.encode_step, medium, beq_self_eq_true] using encodedBlock
+          NativeBridge.encode_columns, NativeBridge.encode_step, medium, beq_self_eq_true] using! encodedBlock
       · have short := FullMarkedBLP.Row.short_shape_of_eligible_ne_medium hv.2.2.2 eligible medium
         change row.columns.length + 1 = 2 * row.step ∧ 3 ≤ row.step at short
         apply NativeBridge.short_block_shapes (s :: ss).length topValid

@@ -29,6 +29,7 @@ theorem TransitiveClass.preimageMatrix_realize (M : TransitiveClass.{u})
     simp [graphPreimageMatrix, RankPredicateFormula.iff, M.realize_and, M.realize_relabel,
       TransitiveClass.realize, graphPreimageRelation, M.realize_ex, M.graphFormulaAtom_realize,
       iff_def, Fin.snoc, Function.comp_def]
+    exact ⟨fun h => h, fun h => h⟩
   rw [sem]
   constructor
   · intro h

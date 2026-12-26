@@ -58,6 +58,7 @@ theorem clip_exists (f : Representative stage alpha) (bound fallback : stage.mod
       simp [representativeClipFormula, stage.model.realize_or, stage.model.realize_and,
         stage.model.realize_not, stage.model.realize_ex, stage.model.setGraphAtom_realize,
         TransitiveClass.realize, values, ModelStage.rankInclude]
+      rfl
     rw [base]
     simp only [f.edge_iff_value]
     by_cases h : (f.value x).val ∈ bound.val

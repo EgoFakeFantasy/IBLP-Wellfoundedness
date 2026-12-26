@@ -24,7 +24,7 @@ theorem Row.step_one_saturated {a : Pattern} {r p e q : Nat} {row : Row}
     have len := valid.2.1
     have eq : row.columns.getLast? = some e := by
       simpa only [Row.e, step, fromRight,
-        show 0 < 1 ∧ 1 ≤ row.columns.length by omega, if_true,
+        show 0 < 1 ∧ 1 ≤ row.columns.length by omega, and_self, ↓reduceIte,
         ← List.getLast?_eq_getElem?] using he
     exact Option.some.inj (eq.symm.trans valid.2.2.1)
   subst e

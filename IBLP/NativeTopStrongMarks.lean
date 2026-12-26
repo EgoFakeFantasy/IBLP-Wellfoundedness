@@ -22,7 +22,7 @@ theorem sources_before_strong_mark {a : IBLP.Pattern} (valid : IBLP.BasicValid a
   obtain ⟨k, atMark, positive, _⟩ := proper
   have atEndpoint : row.columns[row.columns.length - row.step]? = some e := by
     simpa only [IBLP.fromRight, show 0 < row.step ∧ row.step ≤ row.columns.length by
-      have := IBLP.Row.step_pos shape; have := IBLP.Row.step_lt_length shape; omega, if_true] using he
+      have := IBLP.Row.step_pos shape; have := IBLP.Row.step_lt_length shape; omega, and_self, ↓reduceIte] using he
   obtain ⟨eb, ev⟩ := List.getElem?_eq_some_iff.mp atEndpoint
   obtain ⟨mb, mv⟩ := List.getElem?_eq_some_iff.mp atMark
   have before := List.pairwise_iff_getElem.mp (valid _ _ hr).1 (row.columns.length - row.step) k eb mb (by omega)

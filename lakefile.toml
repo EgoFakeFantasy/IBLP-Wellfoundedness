@@ -1,5 +1,7 @@
 name = "iblpWellfoundedness"
 version = "0.1.0"
+# Keep the existing whole-file visibility when importing modular Mathlib files.
+allowNonModules = true
 defaultTargets = ["IBLP"]
 
 [[lean_lib]]
@@ -8,4 +10,4 @@ name = "IBLP"
 [[require]]
 name = "fullMarkedBLP"
 git = "https://github.com/EgoFakeFantasy/FullMarkedBLP.git"
-rev = "832af28724c9897dfaf56248de662aee7b5a9b79"
+rev = "9ff440251a85368e894850b694d68a54c93630f2"

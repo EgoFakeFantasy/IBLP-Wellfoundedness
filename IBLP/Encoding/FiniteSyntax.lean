@@ -113,7 +113,7 @@ theorem ModelStage.natListCode_val (stage : ModelStage.{u}) (xs : List Nat) :
     (stage.natListCode xs).val = natListSetCode xs := by
   rw [natListCode, stage.listCode_val]
   change listSetCode (List.map Subtype.val (List.map (fun n : Nat => stage.ordinal (n : Ordinal.{u})) xs)) = _
-  rw [List.map_map]
+  erw [List.map_map]
   rfl
 
 noncomputable def ModelStage.rowCode (stage : ModelStage.{u}) (row : Row) : stage.model.Element :=
@@ -122,7 +122,8 @@ noncomputable def ModelStage.rowCode (stage : ModelStage.{u}) (row : Row) : stag
 
 theorem ModelStage.rowCode_val (stage : ModelStage.{u}) (row : Row) :
     (stage.rowCode row).val = row.setCode := by
-  simp only [rowCode, stage.orderedPair_val, stage.natListCode_val, ordinal, Row.setCode]
+  simp only [rowCode, stage.orderedPair_val, stage.natListCode_val, Row.setCode]
+  rfl
 
 noncomputable def ModelStage.patternCode (stage : ModelStage.{u}) (a : Pattern) : stage.model.Element :=
   stage.listCode (a.map stage.rowCode)
@@ -131,7 +132,7 @@ theorem ModelStage.patternCode_val (stage : ModelStage.{u}) (a : Pattern) :
     (stage.patternCode a).val = patternSetCode a := by
   rw [patternCode, stage.listCode_val]
   change listSetCode (List.map Subtype.val (List.map stage.rowCode a)) = _
-  rw [List.map_map]
+  erw [List.map_map]
   congr 1
   apply List.map_congr_left
   intro row _

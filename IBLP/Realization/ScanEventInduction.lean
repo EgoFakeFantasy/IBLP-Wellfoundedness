@@ -33,8 +33,8 @@ theorem scan_realization_from_frozen_step {stage : ModelStage.{u}} {initial : Pa
         ∃ T : MarkedRealization stage (completeFrozenMarks current rec (names old)),
           T.top = D.top ∧ D.data.FamilyRestrictionHistory T.data names := by
     intro cursor
-    induction cursor using Nat.strong_induction_on with
-    | h cursor ih =>
+    induction cursor using Nat.strongRecOn with
+    | ind cursor ih =>
       intro current rec old names reach clock
       have prior : ScanPriorGeometry initial start (names old) := by
         intro before records owner previous earlier

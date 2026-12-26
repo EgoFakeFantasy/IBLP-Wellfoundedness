@@ -36,8 +36,8 @@ theorem frozen_realization_from_event_step {stage : ModelStage.{u}} {original in
           rowAt current owner = some row → completionRecord current rec owner mark = some sources →
           ∃ C : row.CompletionGeometry owner mark sources, S.data.CompletionHistoryPacket owner mark sources) := by
     intro fuel
-    induction fuel using Nat.strong_induction_on with
-    | h fuel ih =>
+    induction fuel using Nat.strongRecOn with
+    | ind fuel ih =>
       intro current pending reach count
       have earlierGeometry : FrozenGeometryBefore initial rec owner pending.length := by
         intro before mark todo previous earlier row sources atRow guard

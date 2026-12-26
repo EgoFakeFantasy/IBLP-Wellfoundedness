@@ -56,9 +56,8 @@ theorem last_stop {a : Pattern} {p u : Nat} {sources : List Nat}
   induction h with
   | stop edge below => exact ⟨_, edge, below⟩
   | @step u q tail edge above rest ih =>
-    cases tail with
-    | nil => exact ih
-    | cons t ts => simpa using ih
+    rw [List.getLast?_cons]
+    exact ih
 
 end NativeWalk
 

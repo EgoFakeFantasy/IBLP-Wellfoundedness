@@ -45,15 +45,8 @@ theorem nativeSources_encode (a : IBLP.Pattern) (r : Nat) :
   | none => simp [FullMarkedBLP.nativeSources, IBLP.nativeSources, hr]
   | some row =>
     simp only [FullMarkedBLP.nativeSources, IBLP.nativeSources, rowAt_encode, hr,
-      Option.map_some, Bind.bind, Option.bind, encode_p, encode_e, encode_columns, encode_step]
-    split
-    · rfl
-    · cases hp : row.p with
-      | none => rfl
-      | some p =>
-        cases he : row.e with
-        | none => rfl
-        | some e => exact nativeSourcesFuel_encode a p (e + 1) e
+      Option.map_some, Bind.bind, Option.bind, encode_p, encode_e, encode_columns, encode_step,
+      nativeSourcesFuel_encode] <;> rfl
 
 @[simp] theorem nativeTop_encode (row : IBLP.Row) (r : Nat) (sources : List Nat) :
     FullMarkedBLP.nativeTop (encodeRow row) r sources = encodeRow (IBLP.nativeTop row r sources) := by

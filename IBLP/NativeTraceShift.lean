@@ -31,7 +31,7 @@ theorem native_predecessor_shift {a b : Pattern} (valid : BasicValid a) (shapes 
   have encodedPred : FullMarkedBLP.predecessor (NativeBridge.encode a) i = some q := by simpa using pred
   have shifted := FullMarkedBLP.native_predecessor_shift (NativeBridge.valid_encode valid shapes)
     (NativeBridge.encoded_native run) encodedPred
-  simpa only [NativeBridge.predecessor_encode] using shifted
+  simpa only [NativeBridge.predecessor_encode] using! shifted
 
 theorem FactorTrace.native_shift {a b : Pattern} (valid : BasicValid a) (shapes : OrdinaryShape a)
     {r target start : Nat} {sources rows : List Nat} (run : native a r = some (b, sources))

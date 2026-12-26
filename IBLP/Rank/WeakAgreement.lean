@@ -63,7 +63,7 @@ theorem AllInputAgreement.comp_left {F G : CutAction C} {delta : Ordinal.{u}}
     AllInputAgreement (H.comp F) (H.comp G) (H.rho delta) := by
   intro z
   have he := congrArg H.act (h z)
-  simpa only [H.cut_commute] using he
+  simpa only [H.cut_commute] using! he
 
 theorem WeakAgreement.comp_right {F G : CutAction C} {delta : Ordinal.{u}}
     (hd : Order.IsSuccLimit delta) (h : WeakAgreement F G delta) (H : CutAction C) :

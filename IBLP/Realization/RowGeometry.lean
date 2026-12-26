@@ -70,7 +70,7 @@ theorem Row.predecessor_edge {r p : Nat} {row : Row} (valid : row.BasicValid r)
   have hl := Row.step_lt_length shape
   have source : row.columns[row.columns.length - (row.step + 1)]? = some p := by
     simpa only [Row.p, fromRight, show 0 < row.step + 1 ∧ row.step + 1 ≤ row.columns.length by omega,
-      ↓reduceIte] using hp
+      and_self, ↓reduceIte] using hp
   apply pair_mem_zip_of_getElem? (i := row.columns.length - (row.step + 1))
   · rw [List.getElem?_append_left (by omega)]
     exact source
@@ -86,7 +86,7 @@ theorem Row.endpoint_edge {r e : Nat} {row : Row} (shape : row.OrdinaryShape)
   have hl := Row.step_lt_length shape
   have source : row.columns[row.columns.length - row.step]? = some e := by
     simpa only [Row.e, fromRight, show 0 < row.step ∧ row.step ≤ row.columns.length by omega,
-      ↓reduceIte] using he
+      and_self, ↓reduceIte] using he
   apply pair_mem_zip_of_getElem? (i := row.columns.length - row.step)
   · rw [List.getElem?_append_left (by omega)]
     exact source

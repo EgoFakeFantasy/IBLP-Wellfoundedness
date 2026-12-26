@@ -137,7 +137,7 @@ theorem nativeBlock_markPairs (P : Nat → Nat → Prop) {a : Pattern} (valid : 
       · apply NativeBridge.medium_block_markPairs P ss.length topValid topProper
           (by change _ = 2 * (row.step + (s :: ss).length); change _ = row.columns.length + 2 * (s :: ss).length at topLength; omega)
           (by change _ ≤ row.step + (s :: ss).length; simp; omega) targets topData
-        simpa only [FullMarkedBLP.nativeBlock, List.isEmpty_cons, Bool.false_eq_true, if_false,
+        simpa only [FullMarkedBLP.nativeBlock, List.isEmpty_cons, Bool.false_eq_true, ↓reduceIte, List.length_cons,
           NativeBridge.encode_columns, NativeBridge.encode_step, medium, beq_self_eq_true] using encodedBlock
       · have short := FullMarkedBLP.Row.short_shape_of_eligible_ne_medium hv.2.2.2 eligible medium
         change row.columns.length + 1 = 2 * row.step ∧ 3 ≤ row.step at short

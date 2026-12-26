@@ -20,6 +20,7 @@ theorem derivedMeasureMatrix_realize (M : TransitiveClass.{u}) (graph tests seed
   simp [derivedMeasureMatrix, RankPredicateFormula.iff, M.realize_and, M.realize_relabel,
     TransitiveClass.realize, derivedLargeMatrix, M.realize_ex, M.graphFormulaAtom_realize,
     iff_def, Fin.snoc, Function.comp_def]
+  exact ⟨fun h => h, fun h => h⟩
 
 theorem measure_matrix (D : Derivation stage alpha beta) (seed : Seed stage beta) :
     stage.model.realize derivedMeasureMatrix

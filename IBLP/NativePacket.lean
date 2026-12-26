@@ -41,7 +41,7 @@ theorem NativeWalk.packet {a : Pattern} {base width entrance : Nat}
   | zero => exact .stop entry (by omega)
   | succ width ih =>
     have next : penultimate a (base + (width + 1)) = some (base + width) := by
-      simpa only [Nat.add_sub_cancel] using family (width + 1) (by omega) (by omega)
+      simpa only [← Nat.add_assoc, Nat.add_sub_cancel] using family (width + 1) (by omega) (by omega)
     have tail := ih next (fun j positive bound => family j positive (by omega))
     have full := NativeWalk.step entry (by omega : base < base + (width + 1)) tail
     simpa only [descendingPacket, List.range_succ, List.reverse_append, List.reverse_singleton,

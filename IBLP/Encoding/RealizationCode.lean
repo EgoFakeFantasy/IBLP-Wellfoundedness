@@ -24,7 +24,7 @@ noncomputable def graphsCode (D : FiniteBoundedData stage a) : stage.model.Eleme
 theorem thetaCode_function (D : FiniteBoundedData stage a) :
     ZFSet.IsFunc (a.length + 2 : Ordinal.{u}).toZFSet
       (stage.finiteRange (fun i => stage.ordinal (D.theta i))).val D.thetaCode.val := by
-  simpa only [Nat.cast_add, Nat.cast_ofNat] using
+  simpa only [thetaCode, Nat.cast_add, Nat.cast_ofNat] using
     stage.finiteGraph_function (fun i => stage.ordinal (D.theta i))
 
 theorem thetaCode_edge_iff (D : FiniteBoundedData stage a) (x y : ZFSet.{u}) :

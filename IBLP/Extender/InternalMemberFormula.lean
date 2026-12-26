@@ -61,6 +61,6 @@ theorem Derivation.internalMember_iff {stage : ModelStage.{u}} {alpha beta : Ord
       stage.orderedPair_val _ _, ?_⟩
     change (stage.orderedPair _ _).val ∈ (D.map X).val
     rw [stage.orderedPair_val]
-    simpa only [Large, pairSeed_val] using h
+    simpa only [Large, pairSeed_val] using! h
 
 end IBLP.Extender

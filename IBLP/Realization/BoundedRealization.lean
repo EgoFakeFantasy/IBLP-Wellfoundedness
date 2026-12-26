@@ -72,7 +72,7 @@ theorem predecessor_value (r : FiniteRowIndex a) (p : Nat) (hp : predecessor a r
   obtain ⟨x, hx, hy⟩ := (D.graph_represents r).graph_exact _ _ |>.mp edge
   have same : x = stage.rankOrdinal ⟨D.point p,
       Order.lt_succ_of_le (D.source_bounds hp).1.le⟩ := Subtype.ext hx
-  simpa only [same] using hy
+  simpa only [same, point] using hy
 
 /-- Both geometric bounds and the p edge are derived from the original row.
 There are exactly n saved maps and n+2 saved points. -/

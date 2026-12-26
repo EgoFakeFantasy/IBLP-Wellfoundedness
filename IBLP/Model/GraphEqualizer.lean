@@ -29,6 +29,7 @@ theorem TransitiveClass.equalizerMatrix_realize (M : TransitiveClass.{u})
     simp [graphEqualizerMatrix, RankPredicateFormula.iff, M.realize_and, M.realize_relabel,
       TransitiveClass.realize, graphEqualizerRelation, M.realize_ex, M.graphFormulaAtom_realize,
       iff_def, Fin.snoc, Function.comp_def]
+    exact ⟨fun h => h, fun h => h⟩
   have inside {x y : ZFSet.{u}} (edge : ZFSet.pair x y ∈ p.val) : y ∈ M.carrier :=
     (M.pair_components (M.transitive edge p.property)).2
   rw [sem]

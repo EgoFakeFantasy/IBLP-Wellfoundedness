@@ -13,9 +13,9 @@
 
 ## 已实现的内容
 
-最终完整复核覆盖 433 个项目模块、5037 个声明（180 个私有声明）、3846 个定理及 436 份源码哈希。主定理、所有可达图案的可访问性与无穷分支排除已通过内核检查；公理依赖只有 `propext`、`Classical.choice`、`Quot.sound`。完整证据归档为 `verification/stage9-final-*`。
+Lean 4.37.1 的[当前验证记录](verification/current-result.json)覆盖 433 个子模块和总入口 `IBLP`。按 `IBLP` 命名空间进行的公理审计检查了 5,137 个声明，其中有 187 个私有声明、3,939 个定理。独立检查按定义所在的模块收集定理，共导出 4,013 条，包含在其他命名空间声明的定理。主定理、所有可达图案的可访问性和无穷分支排除仍然只用 `propext`、`Classical.choice` 和 `Quot.sound`。`scripts/check_sources.py` 逐字节核对 436 份 Lean 源码。
 
-首次完整验收归档保持原样；维护后的当前源码哈希与最近复核结果见 [当前验证记录](verification/current-result.json)，`scripts/check_sources.py` 使用这份记录逐字节核对源码。
+`verification/stage9-final-*` 保留了首次完整验收时的 5,037 个声明、180 个私有声明和 3,846 个定理的记录。
 
 | 模块 | 已证明或实现的内容 |
 |---|---|
@@ -87,16 +87,19 @@
 
 ## 检查方式
 
-安装 [Lean/Elan](https://github.com/leanprover/elan) 后运行。工具链由 `lean-toolchain` 固定为 Lean `v4.30.0`，依赖提交由 `lake-manifest.json` 固定：
+安装 [Lean/Elan](https://github.com/leanprover/elan) 后运行。工具链由 `lean-toolchain` 固定为 Lean `v4.37.1`，依赖提交由 `lake-manifest.json` 固定：
 
 ```sh
 git clone https://github.com/EgoFakeFantasy/IBLP-Wellfoundedness.git
 cd IBLP-Wellfoundedness
 lake exe cache get
 lake build
-lake env lean CheckMilestones.lean
-lake env lean Audit.lean
+lake env lean --trust=0 CheckMilestones.lean
+lake env lean --trust=0 Audit.lean
+python3 scripts/replay.py IBLP
 ```
+
+`leanchecker` 会重放全部 IBLP 模块，再由 Lean4Lean 核查导出的定理和依赖。
 
 运行与发布记录的逐字节对照检查：
 

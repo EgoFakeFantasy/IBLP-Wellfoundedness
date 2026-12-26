@@ -28,7 +28,7 @@ theorem taggedSet_exists (stage : ModelStage.{u}) (index domain : stage.model.El
     let ym := stage.model.member domain y hy
     have h := (spec (stage.orderedPair index ym)).mpr
       ⟨ym, hy, (sem _ _).mpr (stage.orderedPair_val _ _)⟩
-    simpa only [stage.orderedPair_val] using h
+    simpa only [stage.orderedPair_val] using! h
 
 noncomputable def taggedSet (stage : ModelStage.{u}) (index domain : stage.model.Element) : stage.model.Element :=
   (stage.taggedSet_exists index domain).choose
@@ -55,7 +55,8 @@ noncomputable def countableRelation (stage : ModelStage.{u}) (f : Nat → stage.
 theorem mem_countableRelation (stage : ModelStage.{u}) (f : Nat → stage.model.Element) (z : ZFSet.{u}) :
     z ∈ (stage.countableRelation f).val ↔
       ∃ n : Nat, ∃ y, y ∈ (f n).val ∧ z = ZFSet.pair (n : Ordinal.{u}).toZFSet y := by
-  simp only [countableRelation, stage.mem_countableUnion, stage.mem_taggedSet, ordinal]
+  rw [countableRelation, stage.mem_countableUnion]
+  exact exists_congr fun n => stage.mem_taggedSet (stage.ordinal (n : Ordinal.{u})) (f n) z
 
 theorem countableRelation_edge_iff (stage : ModelStage.{u}) (f : Nat → stage.model.Element)
     (n : Nat) (x : ZFSet.{u}) :

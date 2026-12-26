@@ -18,7 +18,7 @@ theorem mapped_fromRight {f : Nat → Option Nat} {xs ys : List Nat}
   · rename_i bounds
     obtain ⟨x, hx, image⟩ := mapped.at hy
     refine ⟨x, ?_, image⟩
-    simpa only [IBLP.fromRight, mapped.length_eq, bounds, ↓reduceIte] using hx
+    simpa only [IBLP.fromRight, mapped.length_eq, bounds, and_self, ↓reduceIte] using hx
   · simp at hy
 
 /-- Every step pair in a mapped list comes from the pair at the same two
@@ -47,7 +47,7 @@ theorem mapped_fromRight_left {f : Nat → Option Nat} {xs ys : List Nat}
   · rename_i bounds
     obtain ⟨y, hy, image⟩ := mapped.at_left hx
     refine ⟨y, ?_, image⟩
-    simpa only [IBLP.fromRight, ← mapped.length_eq, bounds, ↓reduceIte] using hy
+    simpa only [IBLP.fromRight, ← mapped.length_eq, bounds, and_self, ↓reduceIte] using hy
   · simp at hx
 
 theorem mapped_zip_drop_left {f : Nat → Option Nat} {xs ys : List Nat}

@@ -20,8 +20,8 @@ theorem copies_scan_seed_history {stage : ModelStage.{u}} {a copied initial curr
   obtain ⟨next, _, copiedRealization, _, _⟩ := R.toMarkedRealization.rawCopies_realization_exists m copies
   obtain ⟨entry, _, _⟩ := copiedRealization.cut_realization_exists cut
   have parentPositive : 0 < a.length := rowAt_pos (getLast_rowAt hlast)
-  induction oldCursor using Nat.strong_induction_on generalizing current rec names with
-  | h cursor ih =>
+  induction oldCursor using Nat.strongRecOn generalizing current rec names with
+  | ind cursor ih =>
     cases reach with
     | start => exact SeedRecordHistory.empty _ _ _ _
     | @next before after records old name sources previous bound run =>

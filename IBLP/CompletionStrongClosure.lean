@@ -76,7 +76,7 @@ theorem q_update (valid : row.BasicValid owner) (shape : row.OrdinaryShape)
     (completeMarkRow row mark sources).q = some (q + if mark = q then sources.length else 0) := by
   have atQ : row.columns[row.columns.length - 2]? = some q := by
     simpa only [Row.q, fromRight, show 0 < 2 ∧ 2 ≤ row.columns.length from ⟨by decide, valid.2.1⟩,
-      if_true] using hq
+      and_self, ↓reduceIte] using hq
   have markLe := Row.column_index_le valid.1 C.mark_at atQ (by have := C.notLast; omega)
   have length := C.length valid.1 shape
   have oldLength := valid.2.1
@@ -94,7 +94,7 @@ theorem q_update (valid : row.BasicValid owner) (shape : row.OrdinaryShape)
         row.columns.length + 2 * sources.length - 2 := by omega
     rw [equalIndex] at entry
     simpa only [Row.q, fromRight, length,
-      show 0 < 2 ∧ 2 ≤ row.columns.length + 2 * sources.length by omega, if_true] using entry
+      show 0 < 2 ∧ 2 ≤ row.columns.length + 2 * sources.length by omega, and_self, ↓reduceIte] using entry
   · have high : mark + sources.length < q := by
       by_contra hn
       exact C.target_gap q (by omega) (by omega) (List.mem_of_getElem? atQ)
@@ -107,6 +107,6 @@ theorem q_update (valid : row.BasicValid owner) (shape : row.OrdinaryShape)
     rw [equalIndex] at entry
     simpa only [Row.q, fromRight, length,
       show 0 < 2 ∧ 2 ≤ row.columns.length + 2 * sources.length by omega,
-      if_true, same, if_false, Nat.add_zero] using entry
+      and_self, same, ↓reduceIte, Nat.add_zero] using entry
 
 end IBLP.Row.CompletionGeometry

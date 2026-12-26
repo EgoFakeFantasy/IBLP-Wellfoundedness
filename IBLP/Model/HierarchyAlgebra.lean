@@ -86,7 +86,8 @@ noncomputable def ModelStage.rankClosed (stage : ModelStage.{u}) : RankClosedCla
   cut_mem := by
     intro z hz beta
     have inside := (stage.cut beta ⟨z, hz⟩).property
-    rwa [stage.cut_val] at inside
+    erw [stage.cut_val] at inside
+    exact inside
 
 noncomputable def ModelStage.cutSpace (stage : ModelStage.{u}) : CutSpace.{u} stage.model.Element :=
   stage.rankClosed.cutSpace

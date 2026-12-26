@@ -60,7 +60,7 @@ theorem copyRow_graph_elementary (nonempty : 0 < a.length) {last row copied : IB
   apply (stage.internalGraphElementary_image (D.lastExtension nonempty).next
     (D.lastExtension nonempty).embedding _ _ _).mpr
   have source := D.source_eq hr oldEndpoint
-  simpa only [← source] using D.elementary (rowIndex hr)
+  simpa only [← source] using! D.elementary (rowIndex hr)
 
 theorem copyRow_graph_edges (nonempty : 0 < a.length) {last row copied : IBLP.Row}
     {minimum p r : Nat} (hlast : rowAt a a.length = some last)

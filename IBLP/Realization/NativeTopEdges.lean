@@ -50,7 +50,7 @@ theorem nativeTop_edges (r : FiniteRowIndex a) {row : IBLP.Row} {p e : Nat} {sou
     rfl
   · have positive := IBLP.Row.step_pos (D.shapes row (IBLP.rowAt_mem hr))
     have endpointAt : row.columns[row.columns.length - row.step]? = some e := by
-      simpa only [IBLP.Row.e, IBLP.fromRight, show 0 < row.step ∧ row.step ≤ row.columns.length by omega, if_true] using he
+      simpa only [IBLP.Row.e, IBLP.fromRight, show 0 < row.step ∧ row.step ≤ row.columns.length by omega, and_self, ↓reduceIte] using he
     have newEndpoint := FullMarkedBLP.nativeTop_high_entry valid encodedRow hp he encodedSources endpointAt (Nat.le_refl _)
     rw [last] at hx hy
     have ex : x = e := Option.some.inj (hx.symm.trans (FullMarkedBLP.full_entry_of_core newEndpoint))
@@ -67,6 +67,6 @@ theorem nativeTop_edges (r : FiniteRowIndex a) {row : IBLP.Row} {p e : Nat} {sou
     have eBelow := IBLP.Row.column_le_last (D.valid _ _ hr) (IBLP.fromRight_mem he)
     rw [D.nativePoint_before r sources eBelow]
     have value := D.nativeDomain_image r sources sources.length (Nat.le_refl _)
-    simpa only [nativeDomainIndex, if_neg (Nat.lt_irrefl _), rowEndpoint_eq hr he] using value
+    simpa only [nativeDomainIndex, if_neg (Nat.lt_irrefl _), rowEndpoint_eq hr he] using! value
 
 end IBLP.FiniteBoundedData

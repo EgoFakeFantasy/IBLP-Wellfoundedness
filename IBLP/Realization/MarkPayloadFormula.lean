@@ -75,12 +75,12 @@ theorem markPayload_iff (r : FiniteRowIndex a) (row : Row) (b : Nat)
     refine ⟨trace.target, trace.trace, trace.paired, trace.computed, trace.accurate, ?_⟩
     apply (D.traceCertificatePayload_iff r trace.accurate graphs saved).mp
     rw [D.trace_input_point trace.accurate]
-    simpa only [saved r] using certificate
+    simpa only [saved r] using! certificate
   · rintro ⟨target, trace, paired, computed, accurate, certificate⟩
     refine ⟨⟨target, trace, paired, computed, accurate⟩, ?_⟩
     have semantic := (D.traceCertificatePayload_iff r accurate graphs saved).mpr certificate
     rw [D.trace_input_point accurate] at semantic
-    simpa only [saved r] using semantic
+    simpa only [saved r] using! semantic
 
 end FiniteBoundedData
 end IBLP

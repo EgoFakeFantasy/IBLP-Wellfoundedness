@@ -39,7 +39,7 @@ theorem realize_close (M : TransitiveClass.{u}) {n : Nat} (p : RankPredicateForm
     constructor
     · intro h values
       have eq : values = Fin.elim0 := by funext i; exact Fin.elim0 i
-      simpa only [eq] using h
+      simpa only [eq] using! h
     · exact fun h => h Fin.elim0
   | succ n ih =>
     rw [closeFormula, ih]

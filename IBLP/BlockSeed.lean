@@ -24,8 +24,8 @@ theorem blockSeed_stop {a : Pattern} {lower r next : Nat}
 
 theorem blockSeed_bounds {a : Pattern} {lower r : Nat} (inside : lower ≤ r) :
     lower ≤ blockSeed a lower r ∧ blockSeed a lower r ≤ r := by
-  induction r using Nat.strong_induction_on with
-  | h r ih =>
+  induction r using Nat.strongRecOn with
+  | ind r ih =>
     rw [blockSeed]
     split
     · exact ⟨inside, le_rfl⟩
@@ -41,8 +41,8 @@ predecessor leaves the block. No absent predecessor is used as a seed. -/
 theorem blockSeed_exit {a : Pattern} (valid : BasicValid a) (shapes : OrdinaryShape a)
     {lower r : Nat} (positive : 0 < lower) (inside : lower ≤ r) (included : r ≤ a.length) :
     ∃ row p, rowAt a (blockSeed a lower r) = some row ∧ row.p = some p ∧ p < lower := by
-  induction r using Nat.strong_induction_on with
-  | h r ih =>
+  induction r using Nat.strongRecOn with
+  | ind r ih =>
     obtain ⟨row, atRow⟩ := rowAt_exists (by omega : 0 < r) included
     have ordinary := shapes row (rowAt_mem atRow)
     obtain ⟨p, hp⟩ := fromRight_exists (xs := row.columns) (k := row.step + 1)
@@ -90,8 +90,8 @@ theorem blockSeed_image {a b : Pattern} (valid : BasicValid a) (shapes : Ordinar
     (edges : ∀ i p, predecessor a i = some p → predecessor b (names i) = some (names p))
     {lower r : Nat} (positive : 0 < lower) (inside : lower ≤ r) (included : r ≤ a.length) :
     blockSeed b (names lower) (names r) = names (blockSeed a lower r) := by
-  induction r using Nat.strong_induction_on with
-  | h r ih =>
+  induction r using Nat.strongRecOn with
+  | ind r ih =>
     obtain ⟨row, atRow⟩ := rowAt_exists (by omega : 0 < r) included
     have ordinary := shapes row (rowAt_mem atRow)
     obtain ⟨p, hp⟩ := fromRight_exists (xs := row.columns) (k := row.step + 1)

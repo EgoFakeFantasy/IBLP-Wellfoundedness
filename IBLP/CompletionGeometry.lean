@@ -51,7 +51,7 @@ theorem Row.properMark_above_e {row : Row} {mark e : Nat}
   have hl := Row.step_lt_length shape
   have atE : row.columns[row.columns.length - row.step]? = some e := by
     simpa only [Row.e, fromRight, show 0 < row.step ∧ row.step ≤ row.columns.length by omega,
-      if_true] using he
+      and_self, ↓reduceIte] using he
   have order : row.columns.length - row.step < k := by
     rcases shape with ⟨len, step⟩ | ⟨len, step⟩ | ⟨len, step⟩ <;> omega
   obtain ⟨hi, vi⟩ := List.getElem?_eq_some_iff.mp atE
@@ -78,7 +78,7 @@ theorem sources_below_p (sorted : row.columns.Pairwise (· < ·))
   have hl := Row.step_lt_length shape
   have atP : row.columns[row.columns.length - (row.step + 1)]? = some p := by
     simpa only [Row.p, fromRight, show 0 < row.step + 1 ∧ row.step + 1 ≤ row.columns.length by omega,
-      if_true] using hp
+      and_self, ↓reduceIte] using hp
   have rightLe := Row.column_index_le sorted C.right_at atP
     (by have := C.positive; have := C.notLast; omega)
   exact fun x hx => (C.source_gap x hx).2.trans_le rightLe

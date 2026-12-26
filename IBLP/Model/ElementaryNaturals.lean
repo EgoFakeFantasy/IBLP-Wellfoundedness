@@ -16,7 +16,7 @@ theorem ModelStage.ordinal_nat_image_val (n : Nat) :
     (j (stage.ordinal (n : Ordinal.{u}))).val = (n : Ordinal.{u}).toZFSet := by
   have h (k : Nat) : stage.ordinalImage j (k : Ordinal.{u}) = k := by
     induction k with
-    | zero => simpa only [ModelStage.ordinalImage, Ordinal.rank_toZFSet] using
+    | zero => simpa only [Nat.cast_zero, ModelStage.ordinalImage, Ordinal.rank_toZFSet] using
         congrArg ZFSet.rank (stage.ordinal_zero_image_val j)
     | succ k ih => rw [Nat.cast_succ, ← Order.succ_eq_add_one, stage.ordinalImage_succ,
         ih, Order.succ_eq_add_one]

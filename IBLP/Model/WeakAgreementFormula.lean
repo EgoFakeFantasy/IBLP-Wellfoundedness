@@ -101,7 +101,7 @@ theorem graphWeakMembership_iff (stage : ModelStage.{u})
     have unique := (represents.1.2 (stage.rankCut alpha z).val
       ((stage.mem_hierarchy _ _).mpr (stage.rankCut alpha z).property)).unique
       edge (represents.2 (stage.rankCut alpha z))
-    simpa only [unique] using member
+    simpa only [unique] using! member
   · intro member
     exact ⟨stage.rankInclude _ (stage.rankCut alpha z), stage.weakAction k z,
       stage.rankCut_internal_val alpha z, represents.2 (stage.rankCut alpha z), member⟩

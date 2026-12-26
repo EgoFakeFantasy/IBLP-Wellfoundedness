@@ -164,7 +164,7 @@ theorem restrictFormula_realize (M : TransitiveClass.{u}) (set : M.Element)
     · intro h y
       apply (body (M.setInclude set y) y rfl).mp
       apply h
-      simpa only [hDomain] using y.property
+      simpa only [hDomain] using! y.property
     · intro h x hx
       have hm : x.val ∈ set.val := hDomain ▸ hx
       exact (body x ⟨x.val, hm⟩ rfl).mpr (h ⟨x.val, hm⟩)

@@ -33,9 +33,9 @@ IBLP.i3_wellFoundedAtRoot : IBLP.I3.{u} → Acc IBLP.Child IBLP.root
 
 原规划拟统一编码图案、坏性和最小坏顶。最终在元理论中选择坏子图案后，为该固定图案构造有限公式。公式随固定图案变化，但每次反射只使用一条有限公式，全一阶初等性足以支持。因此不再需要统一对象语言 `BadCode`/`MinBadCode` 总装；原主命题、完整实现条件和最小坏顶论证均保留，未增加主定理前提。
 
-## 最终验证
+## 首次完整验收
 
-最终完整验收：**2026-09-13 03:37:48 UTC**。
+原始归档日期为 **2026-09-13 03:37:48 UTC**。
 
 | 检查 | 结果 |
 |---|---|
@@ -60,7 +60,7 @@ IBLP.i3_wellFoundedAtRoot : IBLP.I3.{u} → Acc IBLP.Child IBLP.root
 .\verify.ps1
 ```
 
-脚本执行完整构建、独立类型检查、公开/私有传递公理审计、根导入覆盖和源码检查，记录精确 SHA256。Lean 为 `v4.30.0`；FullMarkedBLP 固定于 `832af28724c9897dfaf56248de662aee7b5a9b79`，mathlib 固定于 `c5ea00351c28e24afc9f0f84379aa41082b1188f`。十个依赖提交均与 `dependency-lock.json` 一致，配置见 [DEPENDENCIES.md](DEPENDENCIES.md)。
+脚本执行完整构建、独立类型检查、公开/私有传递公理审计、根导入覆盖和源码检查，记录精确 SHA256。另由 `leanchecker` 重放全部模块，并用 Lean4Lean 核查导出的定理及依赖。Lean 为 `v4.37.1`；FullMarkedBLP 固定于 `9ff440251a85368e894850b694d68a54c93630f2`，mathlib 固定于 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。十个依赖提交均与 `dependency-lock.json` 一致，配置见 [DEPENDENCIES.md](DEPENDENCIES.md)。
 
-原 PDF SHA256：`6218983d5e52f4fc8cda17c3376aa813e29150902dcd88a2e2cd0d7cf687bf2c`，最终复核一致。上述原始验证在本地固定工作区完成。随后按用户要求整理为独立公开仓库，加入 Apache-2.0 许可证、固定 Git 依赖和 GitHub Actions 独立构建及公理审计；436 份已验收 Lean 源码保持逐字节相同。当前远程验证见仓库 Actions 页面。
+原 PDF SHA256：`6218983d5e52f4fc8cda17c3376aa813e29150902dcd88a2e2cd0d7cf687bf2c`，最终复核一致。上述原始验证在本地固定工作区完成。随后按用户要求整理为独立公开仓库，加入 Apache-2.0 许可证、固定 Git 依赖和 GitHub Actions 独立构建及公理审计；初次发布时 436 份已验收 Lean 源码保持逐字节相同。迁移后的校验记录见 `verification/current-result.json`。当前远程验证见仓库 Actions 页面。
 

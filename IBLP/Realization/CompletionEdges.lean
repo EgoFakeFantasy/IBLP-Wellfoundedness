@@ -49,7 +49,7 @@ theorem completion_all_edges :
       have sourceIndex : i = row.columns.length - row.step := by omega
       have atE : row.columns[row.columns.length - row.step]? = some e := by
         simpa only [Row.e, fromRight, show 0 < row.step ∧ row.step ≤ row.columns.length from
-          ⟨Row.step_pos shape, (Row.step_lt_length shape).le⟩, if_true] using he
+          ⟨Row.step_pos shape, (Row.step_lt_length shape).le⟩, and_self, ↓reduceIte] using he
       have xe : x = e := by rw [sourceIndex, atE] at sourceAt; exact (Option.some.inj sourceAt).symm
       have zend : z = r.val + 1 := by
         change (row.columns ++ [r.val + 1])[i + row.step]? = some z at hz

@@ -35,7 +35,7 @@ noncomputable def image (D : FiniteBoundedData source a) (target : ModelStage.{u
       (D.edges r row hr edge he)
     have transported := (target.model.graphApplies_absolute _ _ _).mp
       ((j.graphApplies_iff _ _ _).mpr old)
-    simpa only [source.ordinalImage_compat] using transported
+    simpa only [source.ordinalImage_compat] using! transported
 
 theorem image_point (D : FiniteBoundedData source a) (target : ModelStage.{u})
     (j : source.model.ElementaryMap target.model) (i : Nat) :

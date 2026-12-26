@@ -128,6 +128,7 @@ theorem setSatisfactionMatrix_realize (stage : ModelStage.{u})
     simp [setSatEqualMatrix, TransitiveClass.realize, stage.model.pure_iff_realize,
       setValidAssignment_realize stage, setTableFormula_realize stage, stage.model.setGraphAtom_realize,
       SetTableHolds, setTuple, Fin.snoc]
+    rfl
   have memberClause : stage.model.realize setSatMemberMatrix (Fin.snoc (Fin.snoc books D) truth) ↔
       ∀ code assignment i j x y : stage.model.Element, SetAssignmentAtCode stage.model (books 0) D code assignment →
         SetTableHolds (books 3) ![code, i, j] →
@@ -136,6 +137,7 @@ theorem setSatisfactionMatrix_realize (stage : ModelStage.{u})
     simp [setSatMemberMatrix, TransitiveClass.realize, stage.model.pure_iff_realize,
       setValidAssignment_realize stage, setTableFormula_realize stage, stage.model.setGraphAtom_realize,
       SetTableHolds, setTuple, Fin.snoc]
+    rfl
   have impClause : stage.model.realize setSatImpMatrix (Fin.snoc (Fin.snoc books D) truth) ↔
       ∀ code assignment p q : stage.model.Element, SetAssignmentAtCode stage.model (books 0) D code assignment →
         SetTableHolds (books 4) ![code, p, q] →
@@ -144,6 +146,7 @@ theorem setSatisfactionMatrix_realize (stage : ModelStage.{u})
     simp [setSatImpMatrix, TransitiveClass.realize, stage.model.pure_iff_realize,
       setValidAssignment_realize stage, setTableFormula_realize stage, stage.model.setGraphAtom_realize,
       SetTableHolds, setTuple, Fin.snoc]
+    rfl
   have allClause : stage.model.realize setSatAllMatrix (Fin.snoc (Fin.snoc books D) truth) ↔
       ∀ code assignment p arity : stage.model.Element, SetTableHolds (books 0) ![code, arity] →
         ZFSet.IsFunc arity.val D.val assignment.val → SetTableHolds (books 5) ![code, p] →
@@ -153,6 +156,7 @@ theorem setSatisfactionMatrix_realize (stage : ModelStage.{u})
     simp [setSatAllMatrix, TransitiveClass.realize, stage.model.pure_iff_realize,
       stage.model.setFunctionAtom_realize, setTableFormula_realize stage, stage.model.setGraphAtom_realize,
       setAppendFormula_realize stage, SetTableHolds, setTuple, Fin.snoc]
+    rfl
   rw [setSatisfactionMatrix, stage.model.realize_and, stage.model.realize_and, stage.model.realize_and, stage.model.realize_and,
     stage.model.realize_and, support, falseClause, equalClause, memberClause, impClause, allClause]
   exact ⟨fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩,

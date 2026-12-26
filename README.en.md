@@ -11,7 +11,9 @@ The Lean theorem [IBLP.i3_wellFoundedAtRoot](IBLP/WellFoundedness.lean) formaliz
 
 ## Results and proof map
 
-The original final review covered 433 project modules, 5,037 declarations (180 private), 3,846 theorems and 436 source hashes. The kernel checked the main theorem, accessibility of every reachable pattern and exclusion of infinite branches. The original archive is `verification/stage9-final-*`. For maintained sources, `scripts/check_sources.py` compares files against the [current record](verification/current-result.json).
+The [Lean 4.37.1 verification record](verification/current-result.json) covers 433 submodules and the `IBLP` entry point. The axiom audit covers 5,137 declarations in the `IBLP` namespace, including 187 private declarations and 3,939 theorems. Independent verification selects theorems by defining module and exports 4,013 of them across all namespaces. The main theorem, accessibility of every reachable pattern and exclusion of infinite branches depend only on `propext`, `Classical.choice` and `Quot.sound`. The script `scripts/check_sources.py` verifies 436 Lean sources byte for byte.
+
+The initial audit of 5,037 declarations, 180 private declarations and 3,846 theorems is archived under `verification/stage9-final-*`.
 
 | Module | Result |
 |---|---|
@@ -79,16 +81,19 @@ Let θ be the critical sequence of j and `g_s = Apply(j^s,j)`. Rows 1–6 use `j
 
 ## Verification
 
-Install [Lean/Elan](https://github.com/leanprover/elan). `lean-toolchain` pins Lean v4.30.0 and `lake-manifest.json` pins public Git dependencies. No sibling checkout is needed.
+Install [Lean/Elan](https://github.com/leanprover/elan). `lean-toolchain` pins Lean v4.37.1 and `lake-manifest.json` pins public Git dependencies. No sibling checkout is needed.
 
 ```sh
 git clone https://github.com/EgoFakeFantasy/IBLP-Wellfoundedness.git
 cd IBLP-Wellfoundedness
 lake exe cache get
 lake build
-lake env lean CheckMilestones.lean
-lake env lean Audit.lean
+lake env lean --trust=0 CheckMilestones.lean
+lake env lean --trust=0 Audit.lean
+python3 scripts/replay.py IBLP
 ```
+
+The final command replays every IBLP module with `leanchecker` and checks the exported theorems and their dependencies with Lean4Lean.
 
 Compare the published source record byte for byte.
 

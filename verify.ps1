@@ -28,10 +28,12 @@ try {
     if ($unreachable.Count -gt 0) { throw "Modules outside root audit: $($unreachable -join ', ')" }
     & $Lake --rehash build 2>&1 | Tee-Object -FilePath verification\build.log
     if ($LASTEXITCODE -ne 0) { throw 'Full build failed.' }
-    & $Lake env lean CheckMilestones.lean 2>&1 | Tee-Object -FilePath verification\milestones.log
+    & $Lake env lean --trust=0 CheckMilestones.lean 2>&1 | Tee-Object -FilePath verification\milestones.log
     if ($LASTEXITCODE -ne 0) { throw 'Milestone type check failed.' }
-    & $Lake env lean Audit.lean 2>&1 | Tee-Object -FilePath verification\audit.log
+    & $Lake env lean --trust=0 Audit.lean 2>&1 | Tee-Object -FilePath verification\audit.log
     if ($LASTEXITCODE -ne 0) { throw 'Kernel axiom audit failed.' }
+    & python scripts/replay.py IBLP
+    if ($LASTEXITCODE -ne 0) { throw 'Proof replay failed.' }
     $auditText = Get-Content -LiteralPath verification\audit.log -Raw
     $auditMatch = [regex]::Match($auditText, 'Kernel audit passed: (\d+) IBLP constants \(including (\d+) private constants\); (\d+) theorem constants;')
     if (-not $auditMatch.Success) { throw 'Missing kernel audit summary.' }
@@ -47,6 +49,8 @@ try {
         fullBuild = 'passed'
         milestoneTypes = 'passed'
         axiomAudit = 'passed'
+        leanchecker = 'passed'
+        lean4lean = 'passed'
         auditedConstants = [int]$auditMatch.Groups[1].Value
         auditedPrivateConstants = [int]$auditMatch.Groups[2].Value
         auditedTheorems = [int]$auditMatch.Groups[3].Value
@@ -63,9 +67,3 @@ try {
 } finally {
     Pop-Location
 }
-
-
-
-
-
-

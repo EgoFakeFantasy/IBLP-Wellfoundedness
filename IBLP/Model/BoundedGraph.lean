@@ -56,7 +56,7 @@ theorem GraphElementary.applies_iff {M : TransitiveClass.{u}} {graph domain rang
   constructor
   · exact fun he => (h.value_unique x y he).symm
   · intro he
-    simpa only [← he] using h.value_applies x
+    simpa only [← he] using! h.value_applies x
 
 /-- 给定一个实际初等映射及其完整集合图，恢复同一模型中的图初等性。 -/
 theorem GraphElementary.of_embedding {M : TransitiveClass.{u}} {graph domain range : M.Element}

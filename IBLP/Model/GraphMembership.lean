@@ -29,6 +29,7 @@ theorem TransitiveClass.membershipMatrix_realize (M : TransitiveClass.{u})
     simp [graphMembershipMatrix, RankPredicateFormula.iff, M.realize_and, M.realize_relabel,
       TransitiveClass.realize, graphMembershipRelation, M.realize_ex, M.setGraphAtom_realize,
       iff_def, Fin.snoc, Function.comp_def, and_assoc]
+    exact ⟨fun h => h, fun h => h⟩
   have inside {graph x y : ZFSet.{u}} (hg : graph ∈ M.carrier) (edge : ZFSet.pair x y ∈ graph) :
       y ∈ M.carrier := (M.pair_components (M.transitive edge hg)).2
   rw [sem]

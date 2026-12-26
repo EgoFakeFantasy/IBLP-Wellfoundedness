@@ -5,9 +5,9 @@ open Lean Elab Command in
 run_elab do
   let env ← getEnv
   let permitted : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let mut constants := 0
-  let mut theorems := 0
-  let mut privateConstants := 0
+  let mut constants : Nat := 0
+  let mut theorems : Nat := 0
+  let mut privateConstants : Nat := 0
   let mut used : Array Name := #[]
   for (name, info) in env.constants.toList do
     if (`IBLP).isPrefixOf (privateToUserName name) then

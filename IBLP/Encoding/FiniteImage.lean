@@ -37,7 +37,7 @@ theorem ordinalImage_nat (n : Nat) : source.ordinalImage j (n : Ordinal.{u}) = n
   induction n with
   | zero =>
     have fixed := source.ordinal_zero_image target j
-    simpa only [ordinalImage, ordinal, Ordinal.rank_toZFSet] using
+    simpa only [ordinalImage, ordinal, Ordinal.rank_toZFSet] using!
       congrArg (fun x : target.model.Element => x.val.rank) fixed
   | succ n ih =>
     rw [Nat.cast_succ, ← Order.succ_eq_add_one, source.ordinalImage_succ, ih, Order.succ_eq_add_one]

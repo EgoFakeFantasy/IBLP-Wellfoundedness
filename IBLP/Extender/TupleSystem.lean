@@ -22,6 +22,7 @@ theorem supportedMeasureMatrix_realize (M : TransitiveClass.{u})
   simp [supportedMeasureMatrix, RankPredicateFormula.iff, M.realize_and, M.realize_relabel,
     TransitiveClass.realize, derivedLargeMatrix, M.realize_ex, M.graphFormulaAtom_realize,
     iff_def, Fin.snoc, Function.comp_def]
+  exact ⟨fun h => h, fun h => h⟩
 
 theorem supportedMeasure_matrix (D : Derivation stage alpha beta) (seed : Seed stage beta)
     (support : Test stage alpha) : stage.model.realize supportedMeasureMatrix

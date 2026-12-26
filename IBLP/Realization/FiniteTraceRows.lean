@@ -89,7 +89,7 @@ noncomputable def toInternalTraceRows (R : FiniteTraceRows stage a theta) :
     intro r
     by_cases hr : 0 < r ∧ r ≤ a.length
     · simpa only [extendedRow, dif_pos hr] using R.source_limit ⟨r, hr⟩
-    · simpa only [extendedRow, dif_neg hr] using R.theta_limit ⟨min (r + 1) (a.length + 1), by omega⟩
+    · simpa only [extendedRow, dif_neg hr] using! R.theta_limit ⟨min (r + 1) (a.length + 1), by omega⟩
   map := fun r => (R.extendedRow r).2
   source_gap := by
     intro r p hp
